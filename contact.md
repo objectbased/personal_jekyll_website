@@ -2,6 +2,7 @@
 layout: default
 title: Contact
 permalink: /contact/
+description: Contact Alex about engineering projects, platform work, data pipelines, and security automation.
 ---
 
 # Contact

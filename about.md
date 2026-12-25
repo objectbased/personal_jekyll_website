@@ -2,6 +2,7 @@
 layout: default
 title: About
 permalink: /about/
+description: Learn about Alex's engineering experience building large scale platforms, data pipelines, and security automation.
 ---
 
 <header class="page-header">
@@ -16,7 +17,7 @@ permalink: /about/
 
   <p>I value practical, well-designed solutions: software that addresses real needs, infrastructure that is straightforward to operate, and tools that make complex work more accessible.</p>
 
-  <p>Explore my <a href="/">projects</a> or <a href="/contact/">get in touch</a>.</p>
+  <p>Explore my <a href="{{ '/' | relative_url }}">projects</a> or <a href="{{ '/contact/' | relative_url }}">get in touch</a>.</p>
 
   <p>— Alex</p>
 </section>

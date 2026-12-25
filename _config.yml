@@ -1,5 +1,12 @@
-title: objectbased | Engineering
+title: objectbased
 author: objectbased
+url: https://www.objectbased.net
+baseurl: ""
+description: Engineering portfolio showcasing projects in platform engineering, data pipelines, and security automation.
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
 
 theme_config:
   show_projects: true

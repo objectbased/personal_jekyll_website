@@ -8,10 +8,14 @@ function filterSelection(tag) {
   });
 
   document.querySelectorAll(".button-filter").forEach((button) => {
-    const isSelected = button.getAttribute("onclick") === `filterSelection('${tag}')`;
+    const isSelected = button.dataset.filter === tag;
     button.setAttribute("aria-pressed", String(isSelected));
   });
 }
+
+document.querySelectorAll(".button-filter").forEach((button) => {
+  button.addEventListener("click", () => filterSelection(button.dataset.filter));
+});
 
 document.querySelectorAll(".access").forEach((label) => {
   if (label.textContent.trim().toLowerCase() === "private") {
