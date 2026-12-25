@@ -1,7 +1,7 @@
 title: objectbased
 author: objectbased
-url: https://www.objectbased.net
-baseurl: ""
+url: https://objectbased.github.io
+baseurl: "/personal_jekyll_website"
 description: Engineering portfolio showcasing projects in platform engineering, data pipelines, and security automation.
 
 plugins:
