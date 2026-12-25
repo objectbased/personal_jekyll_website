@@ -17,9 +17,4 @@ document.querySelectorAll(".button-filter").forEach((button) => {
   button.addEventListener("click", () => filterSelection(button.dataset.filter));
 });
 
-document.querySelectorAll(".access").forEach((label) => {
-  if (label.textContent.trim().toLowerCase() === "private") {
-    label.style.backgroundColor = "red";
-    label.style.color = "white";
-  }
-});
+
