@@ -10,7 +10,3 @@ plugins:
 
 theme_config:
   show_projects: true
-  home:
-    title_projects: Projects
-    title_skill: Technologies
-    
