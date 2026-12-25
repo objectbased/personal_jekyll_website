@@ -187,6 +187,10 @@ ul.horizontal-list {
 
 }
 
+.skills + ul.horizontal-list {
+  margin-top: 1.25rem;
+}
+
 @keyframes projects_fade {
   0% {
       opacity: 0;
@@ -391,29 +395,12 @@ ul.horizontal-list {
   display: none;
 }
 
-.projects {
-  animation: projects_title_fade ease 3s;
-  animation-iteration-count: 1;
-  animation-fill-mode: forwards;
-  animation-delay: 1s;
-  opacity: 0;
-}
-
-@keyframes projects_title_fade {
-  0% {
-      opacity: 0;
-  }
-  100% {
-      opacity: 1;
-   }
-}
-
 .card:hover {
   transform: translateY(-4px) !important;
 }
 
 .cardlinks {
-  display: flex;
+  display: block;
 }
 
 .access {

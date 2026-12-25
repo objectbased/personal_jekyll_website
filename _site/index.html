@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" class="html" data-theme="dark"><head>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+    // Scroll to top of page on refresh
+    if (history.scrollRestoration) {
+    history.scrollRestoration = 'manual';
+    } else {
+    window.onbeforeunload = function () {
+        window.scrollTo(0, 0);
+    }
+    }
+  </script>
+  <title>
+      objectbased | Engineering
+  </title>
+</head>
+
+
+<body>
+    <main class="page-content" aria-label="Content">
+      <div class="container">
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="/">Home</a> ·
+          <a href="/about/">About</a> ·
+          <a href="/contact/">Contact</a>
+        </nav>
+        <header>
+  <h1 class="logo">
+    [objectbased]
+  </h1>
+</header>
+
+
+<div class="skills">
+    <div class="item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" width="60" height="60" alt="" />
+        <p><button type="button" id="skill_github" onclick="filterSelection('all')" class="button-filter" aria-pressed="true">GitHub</button></p>
+    </div>
+        <div class="item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg" width="60" height="60" alt="" />
+        <p><button type="button" id="skill_bash" onclick="filterSelection('bash')" class="button-filter" aria-pressed="false">Bash</button></p>
+    </div>
+    <div class="item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ansible/ansible-original-wordmark.svg" width="60" height="60" alt="" />
+        <p><button type="button" id="skill_ansible" onclick="filterSelection('ansible')" class="button-filter" aria-pressed="false">Ansible</button></p>
+    </div>
+    <div class="item">
+        <img src="https://github.com/devicons/devicon/raw/refs/tags/v2.18.0/icons/amazonwebservices/amazonwebservices-original.svg" width="60" height="60" alt="" />
+        <p><button type="button" id="skill_aws" onclick="filterSelection('aws')" class="button-filter" aria-pressed="false">AWS</button></p>
+    </div>
+    <div class="item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="60" height="60" alt="" />
+        <p><button type="button" id="skill_python" onclick="filterSelection('python')" class="button-filter" aria-pressed="false">Python</button></p>
+    </div>
+    <div class="item">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original-wordmark.svg" width="60" height="60" alt="" />
+        <p><button type="button" id="skill_terraform" onclick="filterSelection('terraform')" class="button-filter" aria-pressed="false">Terraform</button></p>
+    </div>
+    <div class="item">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/73/TS_logo.svg" width="60" height="60" alt="" />
+        <p><button type="button" id="skill_splunk" onclick="filterSelection('splunk')" class="button-filter" aria-pressed="false">Splunk</button></p>
+    </div>
+</div>
+
+  <ul class="horizontal-list">
+  
+    <li class="card splunk" id="splunk">
+      <a class="cardlinks" href="https://github.com/objectbased/splunkpstool" target="_blank" rel="noopener noreferrer">
+        <span class="access">Public</span>
+        <span class="header">
+          SplunkPSTool
+        </span>
+        <hr />
+        <p class="body">
+          Powershell script that provides the ability to download various Splunk Universal Forwarder packages along with the ability to locally install on a local machine.
+        </p>
+      </a>
+    </li>
+  
+    <li class="card python" id="python">
+      <a class="cardlinks" href="https://github.com/objectbased/ThreatAPIs" target="_blank" rel="noopener noreferrer">
+        <span class="access">Public</span>
+        <span class="header">
+          ThreatAPIs
+        </span>
+        <hr />
+        <p class="body">
+          This Python script makes HTTP requests to multiple open source threat intelligence blocklists and aggregates the details together into dictionary objects for further searching.
+        </p>
+      </a>
+    </li>
+  
+    <li class="card splunk bash" id="splunk bash">
+      <a class="cardlinks" href="https://github.com/objectbased/splunkufnixinstaller" target="_blank" rel="noopener noreferrer">
+        <span class="access">Public</span>
+        <span class="header">
+          Splunk Nix Installer
+        </span>
+        <hr />
+        <p class="body">
+          Bash script for downloading and installing the Splunk Universal Forwrader on a NIX host.
+        </p>
+      </a>
+    </li>
+  
+    <li class="card python" id="python">
+      <a class="cardlinks" href="https://github.com/objectbased/whois" target="_blank" rel="noopener noreferrer">
+        <span class="access">Public</span>
+        <span class="header">
+          ARIN Whois
+        </span>
+        <hr />
+        <p class="body">
+          Python script for using ARIN’s Whois RESTful web service to pull network and organization records. CIDR, Name, ASN, Organization and more.
+        </p>
+      </a>
+    </li>
+  
+    <li class="card github" id="github">
+      <a class="cardlinks" href="https://github.com/objectbased/personal_jekyll_website" target="_blank" rel="noopener noreferrer">
+        <span class="access">Public</span>
+        <span class="header">
+          Jekyll Website
+        </span>
+        <hr />
+        <p class="body">
+          Personal portfolio built as a static page created using Jekyll.
+        </p>
+      </a>
+    </li>
+  
+    <li class="card ansible" id="ansible">
+      <a class="cardlinks" href="https://github.com/objectbased/ansible" target="_blank" rel="noopener noreferrer">
+        <span class="access">Private</span>
+        <span class="header">
+          ansible-main
+        </span>
+        <hr />
+        <p class="body">
+          Collections of ansible playbooks and roles built over the years for software configuration, general automation, and more.
+        </p>
+      </a>
+    </li>
+  
+    <li class="card terraform aws splunk" id="terraform aws splunk">
+      <a class="cardlinks" href="https://github.com/objectbased/splunk-terraform" target="_blank" rel="noopener noreferrer">
+        <span class="access">Public</span>
+        <span class="header">
+          Splunk Terraform
+        </span>
+        <hr />
+        <p class="body">
+          Terraform modules for generating a basic VPC/EC2 setup for a single Splunk node. Used for general testing of new applications/versions/code on a Splunk Enterprise platform.
+        </p>
+      </a>
+    </li>
+  
+    <li class="card python" id="python">
+      <a class="cardlinks" href="https://github.com/objectbased/urlscan-py" target="_blank" rel="noopener noreferrer">
+        <span class="access">Public</span>
+        <span class="header">
+          urlscan.io CLI Tool
+        </span>
+        <hr />
+        <p class="body">
+          urlscan.io CLI tool used for cyber research and investigations on potential malware/phishing domains.
+        </p>
+      </a>
+    </li>
+  
+</ul>
+
+
+
+
+
+        <div class="credits">
+          <a>&copy;&nbsp;2026&nbsp;objectbased</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;<a href="https://github.com/objectbased" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </main>
+    <script type="text/javascript" src="/assets/js/main.js"></script>
+  </body>
+</html>
