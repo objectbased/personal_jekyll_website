@@ -1,5 +1,4 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
 
 html { 
   height: 100%;
@@ -210,7 +209,7 @@ ul.horizontal-list {
   background-color: blue;
   margin-bottom: 0.8em;
   border-radius: 0.5em;
-  display: none !important;
+  display: block;
   transition: all 300ms cubic-bezier(.23, 1, 0.32, 1);
   
 
@@ -233,7 +232,6 @@ ul.horizontal-list {
 @media screen and (max-width: 600px) {
   ul.horizontal-list li.card {
     width: 100%;
-    display: none;
     margin-bottom: 1em;
     margin-left: 1em;
     a, .header {
@@ -386,7 +384,11 @@ ul.horizontal-list {
 }
 
 .show {
-  display: block !important;
+  display: block;
+}
+
+.card[hidden] {
+  display: none;
 }
 
 .projects {
