@@ -1,16 +1,40 @@
 <ul class="horizontal-list project-list">
   {% for item in include.collection %}
-    <li class="card {{item.tag}}">
-      <a class="cardlinks" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
+    {% assign has_source = false %}
+    {% if item.access == 'Public' and item.url and item.url != empty %}
+      {% assign has_source = true %}
+    {% endif %}
+    <li class="card {{ item.tag }}{% if has_source %} card-public{% endif %}">
+      {% capture card_content %}
         <span class="card-heading">
-          <span class="header">{{ item.title }}</span>
-          <span class="access {{ item.access | downcase }}">{{ item.access }}</span>
+          <span class="header">{{ item.title | escape }}</span>
+          <span class="access {{ item.access | downcase }}">{{ item.access | escape }}</span>
         </span>
         <hr />
-        <p class="body">
-          {{ item.desc }}
-        </p>
-      </a>
+        {% if item.summary %}
+          <p class="card-summary">{{ item.summary | escape }}</p>
+        {% endif %}
+        <p class="body">{{ item.desc | escape }}</p>
+        {% if item.technologies or has_source %}
+          <span class="card-footer">
+            {% if item.technologies %}
+            <span class="card-technologies">
+              {% for technology in item.technologies %}
+                <span>{{ technology | escape }}</span>
+              {% endfor %}
+            </span>
+            {% endif %}
+            {% if has_source %}
+              <span class="card-source">View source <span aria-hidden="true">↗</span></span>
+            {% endif %}
+          </span>
+        {% endif %}
+      {% endcapture %}
+      {% if has_source %}
+        <a class="card-content cardlinks" href="{{ item.url | escape }}" target="_blank" rel="noopener noreferrer">{{ card_content }}</a>
+      {% else %}
+        <div class="card-content">{{ card_content }}</div>
+      {% endif %}
     </li>
   {% endfor %}
 </ul>

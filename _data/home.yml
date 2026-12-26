@@ -1,50 +1,66 @@
 project_entries:
-  - title: SplunkPSTool
-    url: https://github.com/objectbased/splunkpstool
-    tag: splunk
-    desc: Powershell script that provides the ability to download various Splunk Universal Forwarder packages along with the ability to locally install on a local machine.
+  - title: Splunk Terraform
+    url: https://github.com/objectbased/splunk-terraform
+    tag: terraform aws splunk
+    summary: Spin up a repeatable Splunk lab on AWS.
+    desc: Terraform provisions a VPC and a single Splunk Enterprise instance so you can test apps, code, or versions without rebuilding the lab by hand.
+    technologies: [Terraform, AWS, Splunk]
     access: Public
 
   - title: ThreatAPIs
     url: https://github.com/objectbased/ThreatAPIs
     tag: python
-    desc: This Python script makes HTTP requests to multiple open source threat intelligence blocklists and aggregates the details together into dictionary objects for further searching.
+    summary: Search multiple threat blocklists from one place.
+    desc: The tool fetches open source blocklists over HTTP and combines the results into Python dictionaries for searching across sources.
+    technologies: [Python, HTTP APIs]
+    access: Public
+
+  - title: SplunkPSTool
+    url: https://github.com/objectbased/splunkpstool
+    tag: splunk
+    summary: Get a Splunk forwarder running from PowerShell.
+    desc: One script handles multiple Universal Forwarder packages and keeps download and local installation in the same workflow.
+    technologies: [PowerShell, Splunk]
     access: Public
 
   - title: Splunk Nix Installer
     url: https://github.com/objectbased/splunkufnixinstaller
     tag: splunk bash
-    desc: Bash script for downloading and installing the Splunk Universal Forwrader on a NIX host.
+    summary: Set up a Splunk forwarder on a Unix-like host.
+    desc: A Bash script handles the Universal Forwarder download and installation so the same setup can be repeated on another host.
+    technologies: [Bash, Splunk]
     access: Public
 
   - title: ARIN Whois
     url: https://github.com/objectbased/whois
     tag: python
-    desc: Python script for using ARIN’s Whois RESTful web service to pull network and organization records. CIDR, Name, ASN, Organization and more.
+    summary: Look up who manages an IP network.
+    desc: The Python tool queries ARIN’s Whois REST service for records such as CIDR blocks, ASNs, and associated organizations.
+    technologies: [Python, ARIN REST API]
     access: Public
 
   - title: Jekyll Website
     url: https://github.com/objectbased/personal_jekyll_website
     tag: github
-    desc: Personal portfolio built as a static page created using Jekyll.
+    summary: Browse a lightweight engineering portfolio.
+    desc: Jekyll builds the cards from a shared project list, and JavaScript filters them by technology directly in the browser.
+    technologies: [Jekyll, GitHub Pages, JavaScript]
     access: Public
 
-  - title: ansible-main
+  - title: Ansible Collection
     url: https://github.com/objectbased/ansible
     tag: ansible
-    desc: Collections of ansible playbooks and roles built over the years for software configuration, general automation, and more.
+    summary: Make routine system administration repeatable.
+    desc: Reusable Ansible roles and playbooks cover software configuration and common administration tasks.
+    technologies: [Ansible, YAML]
     access: Private
-    
-  - title: Splunk Terraform
-    url: https://github.com/objectbased/splunk-terraform
-    tag: terraform aws splunk
-    desc: Terraform modules for generating a basic VPC/EC2 setup for a single Splunk node. Used for general testing of new applications/versions/code on a Splunk Enterprise platform.
-    access: Public
     
   - title: urlscan.io CLI Tool
     url: https://github.com/objectbased/urlscan-py
     tag: python
-    desc: urlscan.io CLI tool used for cyber research and investigations on potential malware/phishing domains.
+    summary: Look up URLs during security investigations.
+    desc: A Python command-line client for urlscan.io brings research on suspicious links and domains into a terminal workflow.
+    technologies: [Python, urlscan.io, CLI]
     access: Public
 
 footer_entries:

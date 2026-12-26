@@ -29,3 +29,38 @@ projectFilters.forEach((button) => {
   button.addEventListener("click", () => filterSelection(tag, visibleCount));
 });
 
+document.querySelectorAll(".pipeline-diagram").forEach((diagram) => {
+  const controls = diagram.querySelector(".pipeline-steps");
+  const stages = controls.querySelectorAll("button");
+  const details = diagram.querySelectorAll(".pipeline-detail");
+
+  function showStage(stage) {
+    const selectedId = stage.getAttribute("aria-controls");
+    stages.forEach((button) => button.setAttribute("aria-pressed", String(button === stage)));
+    details.forEach((detail) => {
+      detail.hidden = detail.id !== selectedId;
+    });
+  }
+
+  stages.forEach((stage) => stage.addEventListener("click", () => showStage(stage)));
+  showStage(stages[0]);
+  controls.hidden = false;
+});
+
+const aboutRobot = document.querySelector(".about-robot");
+if (aboutRobot) {
+  const wave = () => aboutRobot.classList.add("is-waving");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const greeting = window.setTimeout(() => {
+    if (!reducedMotion.matches) wave();
+  }, 700);
+
+  aboutRobot.addEventListener("click", () => {
+    window.clearTimeout(greeting);
+    wave();
+  });
+  aboutRobot.querySelector(".robot-arm").addEventListener("animationend", () => {
+    aboutRobot.classList.remove("is-waving");
+  });
+}
+

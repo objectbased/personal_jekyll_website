@@ -7,7 +7,17 @@ omit_profile_details: true
 ---
 
 <header class="page-header about-intro">
-  <h1>Hi, I’m Alex.</h1>
+  <div class="about-greeting">
+    <h1>Hi, I’m Alex.</h1>
+    <button type="button" class="about-robot" aria-label="Make the robot wave">
+      <span class="robot-art" aria-hidden="true">
+        <span class="robot-head"></span>
+        <span class="robot-body"></span>
+        <span class="robot-arm-rest"></span>
+        <span class="robot-arm"></span>
+      </span>
+    </button>
+  </div>
   <p>I work on the systems behind security operations. That means keeping monitoring platforms reliable, getting logs into a form people can use, and automating the work that keeps those systems running.</p>
 </header>
 
@@ -48,6 +58,36 @@ omit_profile_details: true
   <section class="about-feature" aria-labelledby="about-feature-title">
     <h2 id="about-feature-title">From raw logs to useful signals</h2>
     <p>When a team needs a new source for monitoring, I start by asking what they need to see. That guides what to collect, where to send it, and how to group it with related data. I document the path so the next engineer knows where to look if a feed stops or the source format changes.</p>
+
+    <figure class="pipeline-diagram">
+      <figcaption>A typical logging workflow</figcaption>
+
+      <div class="pipeline-steps" role="group" aria-label="Explore the logging stages" hidden>
+        <button type="button" aria-pressed="false" aria-controls="pipeline-collect"><span aria-hidden="true">01</span>Collect</button>
+        <button type="button" aria-pressed="false" aria-controls="pipeline-prepare"><span aria-hidden="true">02</span>Prepare</button>
+        <button type="button" aria-pressed="false" aria-controls="pipeline-index"><span aria-hidden="true">03</span>Index</button>
+        <button type="button" aria-pressed="false" aria-controls="pipeline-detect"><span aria-hidden="true">04</span>Detect</button>
+      </div>
+
+      <div class="pipeline-details" aria-live="polite">
+        <div class="pipeline-detail" id="pipeline-collect">
+          <h3>Collect events at the source</h3>
+          <p>Use agents, APIs, or collectors to bring in the events needed for monitoring. Track which sources are expected to send data so a silent feed doesn’t go unnoticed.</p>
+        </div>
+        <div class="pipeline-detail" id="pipeline-prepare">
+          <h3>Prepare events for consistent search</h3>
+          <p>Parse timestamps, standardize common fields, and route events to the right destination. A consistent format makes it easier to search across systems and spot broken inputs.</p>
+        </div>
+        <div class="pipeline-detail" id="pipeline-index">
+          <h3>Index and retain the data</h3>
+          <p>Store events where teams can search them. Set access and retention based on who needs the data, how long investigations typically look back, and the cost of keeping it.</p>
+        </div>
+        <div class="pipeline-detail" id="pipeline-detect">
+          <h3>Turn searchable events into alerts</h3>
+          <p>Use the indexed data for detections, dashboards, and investigations. Track missing signals and noisy alerts, then use that feedback to improve what gets collected.</p>
+        </div>
+      </div>
+    </figure>
   </section>
 
   <section class="about-contact" aria-labelledby="about-contact-title">
