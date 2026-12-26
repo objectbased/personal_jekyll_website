@@ -10,9 +10,11 @@
           <a href="{{ '/contact/' | relative_url }}">Contact</a>
         </nav>
         {{ content }}
+        {% unless page.omit_profile_details %}
         <div class="credits">
           <a>&copy;&nbsp;{{ "now" | date: "%Y" }}&nbsp;{{site.author}}</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;<a href="https://github.com/objectbased" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
+        {% endunless %}
       </div>
     </main>
     <script type="text/javascript" src="{{ "/assets/js/main.js" | relative_url }}"></script>

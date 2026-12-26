@@ -10,6 +10,7 @@ header {
 
 header,
 .page-copy,
+.quick-facts,
 .skills,
 ul.horizontal-list,
 .credits {
@@ -261,6 +262,175 @@ ul.horizontal-list.project-list {
   letter-spacing: 0.04em;
   line-height: 1.6;
 }
+
+.about-intro {
+  max-width: 38rem;
+  margin: 0 0 1.75rem;
+}
+
+.about-intro h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.about-intro p {
+  margin: 0.75rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.quick-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0 0 2rem;
+  border: 1px solid rgba(145, 167, 255, 0.32);
+  border-radius: 1rem;
+  background:
+    radial-gradient(ellipse at top left, rgba(79, 108, 217, 0.32), transparent 60%),
+    radial-gradient(ellipse at top right, rgba(124, 75, 203, 0.3), transparent 60%),
+    #0e111b;
+}
+
+.quick-fact {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem clamp(1rem, 3vw, 2rem);
+}
+
+.quick-fact + .quick-fact {
+  border-left: 1px solid rgba(145, 167, 255, 0.14);
+}
+
+.quick-fact dt {
+  color: var(--links);
+  font-size: clamp(1.125rem, 5vw, 4rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
+  line-height: 1.2;
+}
+
+.quick-fact:nth-child(2) dt {
+  color: #c2afff;
+}
+
+.quick-fact dd {
+  margin: 0.55rem 0 0;
+  color: var(--text);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.about-work {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(145, 167, 255, 0.18);
+}
+
+.about-work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 1.75rem;
+  margin-top: 1rem;
+}
+
+.about-work-grid h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.about-work-grid p {
+  margin: 0.35rem 0 0;
+}
+
+.about-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3rem);
+}
+
+.about-work h2,
+.about-feature h2,
+.about-contact h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.25;
+}
+
+.about-work p,
+.about-feature p,
+.about-contact p {
+  line-height: 1.65;
+}
+
+.about-flow {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(145, 167, 255, 0.22);
+  border-radius: 0.75rem;
+  background: #0e111b;
+}
+
+.about-flow figcaption {
+  color: var(--headings);
+  font-weight: 600;
+}
+
+.about-flow ol {
+  margin: 0.65rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.about-flow li {
+  position: relative;
+  margin: 0;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid rgba(145, 167, 255, 0.24);
+  border-radius: 0.4rem;
+  background: #151a30;
+}
+
+.about-flow li + li {
+  margin-top: 0.5rem;
+}
+
+.about-flow li + li::before {
+  position: absolute;
+  top: -0.55rem;
+  left: 1rem;
+  height: 0.5rem;
+  border-left: 1px solid rgba(145, 167, 255, 0.55);
+  content: "";
+}
+
+.about-contact {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(145, 167, 255, 0.18);
+}
+
+.about-contact p {
+  max-width: 65ch;
+}
+
+@media screen and (max-width: 600px) {
+  .quick-fact {
+    padding: 1rem 0.65rem;
+  }
+
+  .about-work-grid,
+  .about-feature {
+    grid-template-columns: 1fr;
+  }
+}
+
 .site-nav {
   display: flex;
   justify-content: center;
