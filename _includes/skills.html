@@ -1,27 +1,13 @@
 <div class="project-toolbar" role="group" aria-label="Filter projects by technology">
   <button type="button" data-filter="all" class="button-filter" aria-pressed="true">All projects</button>
-  <button type="button" data-filter="bash" class="button-filter" aria-pressed="false">
-    <img class="filter-icon-light" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg" width="22" height="22" alt="">
-    Bash
-  </button>
-  <button type="button" data-filter="ansible" class="button-filter" aria-pressed="false">
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ansible/ansible-original-wordmark.svg" width="22" height="22" alt="">
-    Ansible
-  </button>
-  <button type="button" data-filter="aws" class="button-filter" aria-pressed="false">
-    <img class="filter-icon-light" src="https://github.com/devicons/devicon/raw/refs/tags/v2.18.0/icons/amazonwebservices/amazonwebservices-original.svg" width="22" height="22" alt="">
-    AWS
-  </button>
-  <button type="button" data-filter="python" class="button-filter" aria-pressed="false">
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="22" height="22" alt="">
-    Python
-  </button>
-  <button type="button" data-filter="terraform" class="button-filter" aria-pressed="false">
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg" width="22" height="22" alt="">
-    Terraform
-  </button>
-  <button type="button" data-filter="splunk" class="button-filter" aria-pressed="false">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/7/73/TS_logo.svg" width="22" height="22" alt="">
-    Splunk
-  </button>
+  {% for technology in site.data.home.technology_icons %}
+    {% assign tag = technology[0] %}
+    {% assign icon = technology[1] %}
+    {% if icon.label %}
+      <button type="button" data-filter="{{ tag }}" class="button-filter" aria-pressed="false">
+        <img{% if icon.light %} class="technology-icon-light"{% endif %} src="{{ icon.image }}" width="22" height="22" alt="">
+        {{ icon.label }}
+      </button>
+    {% endif %}
+  {% endfor %}
 </div>

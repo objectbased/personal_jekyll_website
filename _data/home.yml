@@ -63,6 +63,28 @@ project_entries:
     technologies: [Python, urlscan.io, CLI]
     access: Public
 
+technology_icons:
+  bash:
+    label: Bash
+    image: https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg
+    light: true
+  ansible:
+    label: Ansible
+    image: https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ansible/ansible-original-wordmark.svg
+  aws:
+    label: AWS
+    image: https://github.com/devicons/devicon/raw/refs/tags/v2.18.0/icons/amazonwebservices/amazonwebservices-original.svg
+    light: true
+  python:
+    label: Python
+    image: https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg
+  terraform:
+    label: Terraform
+    image: https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg
+  splunk:
+    label: Splunk
+    image: https://upload.wikimedia.org/wikipedia/commons/7/73/TS_logo.svg
+
 footer_entries:
   - title: GitHub
     url: https://github.com/objectbased

@@ -7,10 +7,15 @@
     <li class="card {{ item.tag }}{% if has_source %} card-public{% endif %}">
       {% capture card_content %}
         <span class="card-heading">
+          {% if has_source %}
+            <span class="card-stars" role="img" hidden>
+              <span aria-hidden="true">★</span>
+              <span class="card-stars-count" aria-hidden="true"></span>
+            </span>
+          {% endif %}
           <span class="header">{{ item.title | escape }}</span>
           <span class="access {{ item.access | downcase }}">{{ item.access | escape }}</span>
         </span>
-        <hr />
         {% if item.summary %}
           <p class="card-summary">{{ item.summary | escape }}</p>
         {% endif %}
