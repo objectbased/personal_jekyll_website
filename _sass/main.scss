@@ -2,6 +2,7 @@
 
 html { 
   height: 100%;
+  scrollbar-gutter: stable;
 }
 
 header {
@@ -11,7 +12,7 @@ header {
 header,
 .page-copy,
 .quick-facts,
-.skills,
+.project-toolbar,
 ul.horizontal-list,
 .credits {
   animation: fade-in 2s ease-out both;
@@ -167,8 +168,8 @@ ul.horizontal-list {
 
 }
 
-.skills + ul.horizontal-list {
-  margin-top: 1.25rem;
+.project-toolbar + ul.horizontal-list {
+  margin-top: 1.75rem;
 }
 
 ul.horizontal-list.project-list {
@@ -228,11 +229,19 @@ ul.horizontal-list.project-list {
 
 
 
-.skills {
+.project-toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 57px;
-  text-align: center;
+  gap: 0.5rem;
+}
+
+.project-filter-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .logo {
@@ -241,7 +250,7 @@ ul.horizontal-list.project-list {
   margin-top: 0;
   margin-left: auto;
   margin-right: auto;
-  margin-bottom: 50px;
+  margin-bottom: 1.5rem;
   text-align: center;
   justify-content: center;
   align-items: center;
@@ -346,11 +355,8 @@ ul.horizontal-list.project-list {
   margin: 0.35rem 0 0;
 }
 
-.about-feature {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(1.25rem, 4vw, 3rem);
+.about-feature > p {
+  max-width: 72ch;
 }
 
 .about-work h2,
@@ -365,49 +371,6 @@ ul.horizontal-list.project-list {
 .about-feature p,
 .about-contact p {
   line-height: 1.65;
-}
-
-.about-flow {
-  margin: 0;
-  padding: 1rem 1.25rem;
-  border: 1px solid rgba(145, 167, 255, 0.22);
-  border-radius: 0.75rem;
-  background: #0e111b;
-}
-
-.about-flow figcaption {
-  color: var(--headings);
-  font-weight: 600;
-}
-
-.about-flow ol {
-  margin: 0.65rem 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.875rem;
-  line-height: 1.5;
-}
-
-.about-flow li {
-  position: relative;
-  margin: 0;
-  padding: 0.35rem 0.65rem;
-  border: 1px solid rgba(145, 167, 255, 0.24);
-  border-radius: 0.4rem;
-  background: #151a30;
-}
-
-.about-flow li + li {
-  margin-top: 0.5rem;
-}
-
-.about-flow li + li::before {
-  position: absolute;
-  top: -0.55rem;
-  left: 1rem;
-  height: 0.5rem;
-  border-left: 1px solid rgba(145, 167, 255, 0.55);
-  content: "";
 }
 
 .about-contact {
@@ -425,8 +388,7 @@ ul.horizontal-list.project-list {
     padding: 1rem 0.65rem;
   }
 
-  .about-work-grid,
-  .about-feature {
+  .about-work-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -452,69 +414,59 @@ ul.horizontal-list.project-list {
   color: var(--links);
 }
 
-.item img {
-  width: 60px;
-  height: 60px;
-  text-align: center;
-}
-
-.item {
-  text-align: center;
-  display: block;
-  background-color: transparent;
-  //border: 1px solid white;
-}
-
-
 .button-filter {
   appearance: none;
   background-color: #151a30;
-  border: 1px solid rgba(145, 167, 255, 0.4);
-  border-radius: 15px;
-  box-sizing: border-box;
+  border: 1px solid rgba(145, 167, 255, 0.3);
+  border-radius: 999px;
   color: var(--text);
   cursor: pointer;
-  display: inline-block;
-  font-family: Roobert,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
-  font-size: 14px;
+  display: inline-flex;
+  flex: 1 0 7.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  font-family: inherit;
+  font-size: 0.8125rem;
   font-weight: 600;
-  line-height: normal;
-  margin: 0;
-  min-height: 50px;
-  min-width: 0;
-  outline: none;
-  padding: 1px 22px;
+  min-height: 44px;
+  padding: 0 0.5rem;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.button-filter img {
+  object-fit: contain;
+}
+
+.filter-icon-light {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+.filter-count {
+  min-width: 1.25rem;
+  border-radius: 999px;
+  background: rgba(145, 167, 255, 0.12);
+  color: #c2afff;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25rem;
   text-align: center;
-  text-decoration: none;
-  transition: all 300ms cubic-bezier(.23, 1, 0.32, 1);
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: manipulation;
-  width: 100%;
-  will-change: transform;
 }
 
 .button-filter:hover {
   border-color: var(--links);
-  box-shadow: 0 0 12px rgba(145, 167, 255, 0.16);
-  transform: translateY(-2px);
+  color: var(--headings);
 }
 
 .button-filter[aria-pressed="true"] {
-  background-color: var(--links);
+  background-color: #292d55;
   border-color: var(--links);
-  color: #0b1020;
+  color: var(--headings);
 }
 
 .button-filter:focus-visible {
   outline: 2px solid var(--links);
   outline-offset: 3px;
-}
-
-.button-filter:active {
-  box-shadow: none;
-  transform: translateY(0);
-  background-color: var(--links);
 }
 
 .card[hidden] {

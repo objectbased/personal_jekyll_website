@@ -46,19 +46,8 @@ omit_profile_details: true
   </section>
 
   <section class="about-feature" aria-labelledby="about-feature-title">
-    <div>
-      <h2 id="about-feature-title">From raw logs to useful signals</h2>
-      <p>When a team needs a new source for monitoring, I start by asking what they need to see. That guides what to collect, where to send it, and how to group it with related data. I document the path so the next engineer knows where to look if a feed stops or the source format changes.</p>
-    </div>
-
-    <figure class="about-flow">
-      <figcaption>A typical logging workflow</figcaption>
-      <ol role="list">
-        <li>Collect events from source systems</li>
-        <li>Route and prepare the data</li>
-        <li>Use it for search, alerts, and reports</li>
-      </ol>
-    </figure>
+    <h2 id="about-feature-title">From raw logs to useful signals</h2>
+    <p>When a team needs a new source for monitoring, I start by asking what they need to see. That guides what to collect, where to send it, and how to group it with related data. I document the path so the next engineer knows where to look if a feed stops or the source format changes.</p>
   </section>
 
   <section class="about-contact" aria-labelledby="about-contact-title">

@@ -1,20 +1,31 @@
-function filterSelection(tag) {
-  const cards = document.querySelectorAll(".card");
-  const selectedTag = tag === "all" ? "" : tag;
+const projectCards = Array.from(document.querySelectorAll(".project-list > .card"));
+const projectFilters = document.querySelectorAll(".button-filter");
 
-  cards.forEach((card) => {
-    const matches = selectedTag === "" || card.classList.contains(selectedTag);
-    card.hidden = !matches;
+function matchesProjectFilter(card, tag) {
+  return tag === "all" || card.classList.contains(tag);
+}
+
+function filterSelection(tag, visibleCount) {
+  projectCards.forEach((card) => {
+    card.hidden = !matchesProjectFilter(card, tag);
   });
 
-  document.querySelectorAll(".button-filter").forEach((button) => {
+  projectFilters.forEach((button) => {
     const isSelected = button.dataset.filter === tag;
     button.setAttribute("aria-pressed", String(isSelected));
   });
+
+  const projectLabel = visibleCount === 1 ? "project" : "projects";
+  document.querySelector(".project-filter-status").textContent = `${visibleCount} ${projectLabel} shown`;
 }
 
-document.querySelectorAll(".button-filter").forEach((button) => {
-  button.addEventListener("click", () => filterSelection(button.dataset.filter));
+projectFilters.forEach((button) => {
+  const tag = button.dataset.filter;
+  const visibleCount = projectCards.filter((card) => matchesProjectFilter(card, tag)).length;
+  const badge = document.createElement("span");
+  badge.className = "filter-count";
+  badge.textContent = visibleCount;
+  button.append(badge);
+  button.addEventListener("click", () => filterSelection(tag, visibleCount));
 });
-
 

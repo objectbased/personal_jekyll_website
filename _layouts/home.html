@@ -10,9 +10,8 @@ layout: default
 
 {{ content }}
 
-{%- include skills.html -%}
-
 {% if site.theme_config.show_projects == true %}
+  {% include skills.html %}
   {% include projects.html collection=site.data.home.project_entries %}
 {% endif %}
 
