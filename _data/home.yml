@@ -59,7 +59,7 @@ project_entries:
     url: https://github.com/objectbased/urlscan-py
     tag: python
     summary: Look up URLs during security investigations.
-    desc: A Python command-line client for urlscan.io brings research on suspicious links and domains into a terminal workflow.
+    desc: A Python command line client for urlscan.io brings research on suspicious links and domains into a terminal workflow.
     technologies: [Python, urlscan.io, CLI]
     access: Public
 
