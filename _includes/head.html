@@ -14,9 +14,13 @@
     }
     }
   </script>
+  {% if page.title %}
+    <title>{{ site.title | escape }} | {{ page.title | escape }}</title>
+  {% endif %}
   {% if page.omit_profile_details %}
-    <title>{{ page.title | escape }}</title>
     <meta name="description" content="{{ page.description | escape }}">
+  {% elsif page.title %}
+    {% seo title=false %}
   {% else %}
     {% seo %}
   {% endif %}
