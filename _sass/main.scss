@@ -994,9 +994,10 @@ ul.horizontal-list.project-list.has-expanded-card {
   line-height: 1.4;
 }
 
-.card-source {
+.card .card-source {
   justify-self: start;
   font-size: 0.875rem;
+  font-weight: 700;
   line-height: 1.4;
 }
 
@@ -1010,7 +1011,6 @@ ul.horizontal-list.project-list.has-expanded-card {
   border-radius: 0.5rem;
   background: var(--links);
   color: #141a2a;
-  font-weight: 700;
 }
 
 .is-expanded .card-source:hover {
