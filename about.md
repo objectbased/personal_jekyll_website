@@ -6,6 +6,7 @@ description: An overview of my work in security platform engineering, log pipeli
 omit_profile_details: true
 ---
 
+<div class="about-content">
 <header class="page-header about-intro">
   <div class="about-greeting">
     <h1>Hi, I’m Alex.</h1>
@@ -94,4 +95,5 @@ omit_profile_details: true
     <h2 id="about-contact-title">How I can help</h2>
     <p>I help teams make security platforms easier to operate, bring scattered data together, and turn recurring manual tasks into workflows someone else can run and maintain.</p>
   </section>
+</div>
 </div>

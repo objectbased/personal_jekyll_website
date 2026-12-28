@@ -21,7 +21,22 @@ header,
 .project-toolbar,
 ul.horizontal-list,
 .credits {
-  animation: fade-in 2s ease-out both;
+  animation: fade-in var(--page-fade-duration, 2s) var(--page-fade-easing, ease-out) both;
+}
+
+.container:has(.home-intro, .about-intro) {
+  --page-fade-duration: 1s;
+  --page-fade-easing: cubic-bezier(0.33, 0, 0.67, 1);
+}
+
+.home-content,
+.about-content {
+  animation: fade-in var(--page-fade-duration) var(--page-fade-easing) backwards;
+}
+
+.home-content :is(header, .page-copy, .project-toolbar, ul.horizontal-list),
+.about-content > :is(header, .quick-facts, .page-copy) {
+  animation: none;
 }
 
 @keyframes fade-in {
