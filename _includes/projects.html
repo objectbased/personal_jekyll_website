@@ -5,7 +5,7 @@
     {% if item.access == 'Public' and item.url and item.url != empty %}
       {% assign has_source = true %}
     {% endif %}
-    <li class="card {{ item.tag }}">
+    <li class="card {{ item.tag }}" tabindex="-1" aria-label="{{ item.title | escape }}">
       <div class="card-content">
         <span class="card-heading">
           {% if has_source %}

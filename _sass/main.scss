@@ -211,7 +211,6 @@ ul.horizontal-list.project-list {
 .project-list .card-source {
   position: relative;
   z-index: 1;
-  justify-self: start;
 }
 
 .project-toolbar[hidden],
@@ -996,8 +995,33 @@ ul.horizontal-list.project-list.has-expanded-card {
 }
 
 .card-source {
+  justify-self: start;
   font-size: 0.875rem;
   line-height: 1.4;
+}
+
+.is-expanded .card-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 35px;
+  box-sizing: border-box;
+  padding: 0.45rem 0.95rem;
+  border-radius: 0.5rem;
+  background: var(--links);
+  color: #141a2a;
+  font-weight: 700;
+}
+
+.is-expanded .card-source:hover {
+  background: #c0ccff;
+  text-decoration: none;
+}
+
+@media (any-pointer: coarse) {
+  .is-expanded .card-source {
+    min-height: 44px;
+  }
 }
 
 .card-source:hover {

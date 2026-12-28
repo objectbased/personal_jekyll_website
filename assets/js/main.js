@@ -132,8 +132,13 @@ if (projectBack) {
       projectToolbar.hidden = true;
       opener.hidden = true;
       projectBack.hidden = false;
-      projectBack.focus({ preventScroll: true });
-      projectBack.scrollIntoView({ block: "nearest" });
+      if (card.offsetHeight > window.innerHeight) {
+        card.focus({ preventScroll: true });
+        projectBack.scrollIntoView({ block: "start", behavior: "instant" });
+      } else {
+        projectBack.focus({ preventScroll: true });
+        projectBack.scrollIntoView({ block: "nearest" });
+      }
     }));
   });
 
