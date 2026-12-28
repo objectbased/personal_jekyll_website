@@ -2,9 +2,13 @@
 layout: default
 title: Contact
 permalink: /contact/
-description: Contact Alex about engineering projects, platform work, data pipelines, and security automation.
+description: Contact Alex about roles and contract work in security architecture and engineering.
 ---
 
-# Contact
-
-For questions about a project, open an issue in its GitHub repository. For other inquiries, visit [my GitHub profile](https://github.com/objectbased).
+<section class="contact-content" aria-labelledby="contact-title">
+  <h1 id="contact-title">Let’s work together</h1>
+  <p>Hiring for a security architecture or engineering role?</p>
+  <a class="contact-email" href="mailto:contact@objectbased.net">
+    Contact me <span aria-hidden="true">↗</span>
+  </a>
+</section>

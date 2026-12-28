@@ -227,4 +227,3 @@ if (aboutRobot) {
     aboutRobot.classList.remove("is-waving");
   });
 }
-

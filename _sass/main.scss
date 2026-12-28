@@ -24,13 +24,14 @@ ul.horizontal-list,
   animation: fade-in var(--page-fade-duration, 2s) var(--page-fade-easing, ease-out) both;
 }
 
-.container:has(.home-intro, .about-intro) {
+.container:has(.home-intro, .about-intro, .contact-content) {
   --page-fade-duration: 1s;
   --page-fade-easing: cubic-bezier(0.33, 0, 0.67, 1);
 }
 
 .home-content,
-.about-content {
+.about-content,
+.contact-content {
   animation: fade-in var(--page-fade-duration) var(--page-fade-easing) backwards;
 }
 
@@ -805,6 +806,51 @@ ul.horizontal-list.project-list.has-expanded-card {
   max-width: 75ch;
   margin: 0.35rem 0 0.5rem;
   font-size: 0.9375rem;
+}
+
+.contact-content {
+  max-width: 38rem;
+  margin: clamp(2rem, 6vw, 4rem) auto 1.75rem;
+  text-align: center;
+}
+
+.contact-content h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.contact-content p {
+  margin: 0.75rem 0 1.25rem;
+  line-height: 1.6;
+}
+
+.contact-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding-inline: 0.35rem;
+  border-bottom: 1px solid var(--links);
+  color: var(--headings);
+  font-family: "Roboto Mono", "Courier New", monospace;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.contact-email span {
+  color: var(--links);
+}
+
+.contact-email:is(:hover, :focus-visible) {
+  color: var(--links);
+}
+
+.contact-email:focus-visible {
+  outline: 2px solid var(--links);
+  outline-offset: 4px;
 }
 
 .about-contact {
