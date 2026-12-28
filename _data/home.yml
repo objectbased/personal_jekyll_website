@@ -4,64 +4,136 @@ project_entries:
     tag: terraform aws splunk
     summary: Spin up a repeatable Splunk lab on AWS.
     desc: Terraform provisions a VPC and a single Splunk Enterprise instance so you can test apps, code, or versions without rebuilding the lab by hand.
+    architecture: Terraform manages an AWS VPC and a single Splunk Enterprise instance.
+    features: [Repeatable lab provisioning, Isolated networking for a test environment, Splunk app and version testing]
+    use_case: Spin up a lab when you want to try a Splunk app or compare behavior across versions before making a change in a shared environment.
+    workflow:
+      - Run Terraform in the AWS environment you plan to use for testing.
+      - Provision the VPC and the single Splunk Enterprise instance together.
+      - Use the instance to exercise an app, code change, or Splunk version against the same lab baseline.
+    considerations: The design is scoped to a single-instance lab. Cluster behavior, failover, and production sizing require a different test setup.
     technologies: [Terraform, AWS, Splunk]
     access: Public
+    deliverable: One Splunk Enterprise instance in an AWS VPC provisioned by Terraform.
 
   - title: ThreatAPIs
     url: https://github.com/objectbased/ThreatAPIs
     tag: python
     summary: Search multiple threat blocklists from one place.
     desc: The tool fetches open source blocklists over HTTP and combines the results into Python dictionaries for searching across sources.
+    architecture: A Python client fetches blocklists over HTTP and combines entries into searchable dictionaries.
+    features: [Multiple blocklist sources, Centralized lookup, Python dictionary output]
+    use_case: During alert triage, check an indicator against several public blocklists from one place. Treat any match as a lead to investigate alongside your own telemetry.
+    workflow:
+      - Fetch entries from public blocklist sources over HTTP.
+      - Combine the returned entries into Python dictionaries.
+      - Search those results for the indicator under investigation.
+    considerations: Coverage depends on what the upstream lists track and how recently they were updated. A match reflects what those sources report at lookup time.
     technologies: [Python, HTTP APIs]
     access: Public
+    deliverable: Searchable Python dictionaries populated from multiple public blocklists.
 
   - title: SplunkPSTool
     url: https://github.com/objectbased/splunkpstool
     tag: splunk
     summary: Get a Splunk forwarder running from PowerShell.
     desc: One script handles multiple Universal Forwarder packages and keeps download and local installation in the same workflow.
+    architecture: A PowerShell script handles package download and installation on the local host.
+    features: [Multiple forwarder packages, Automated download, Local installation]
+    use_case: Set up a forwarder on a Windows test host when you need to validate an installation before repeating it on another machine.
+    workflow:
+      - Choose the Universal Forwarder package for the test host.
+      - Run the PowerShell workflow to download and install it locally.
+      - Validate that the installed forwarder sends the expected events to your Splunk destination.
+    considerations: The script covers package installation. End-to-end collection also depends on the forwarder's inputs, destination, and network connectivity.
     technologies: [PowerShell, Splunk]
     access: Public
+    deliverable: A Splunk Universal Forwarder package installed on the local Windows host.
 
   - title: Splunk Nix Installer
     url: https://github.com/objectbased/splunkufnixinstaller
     tag: splunk bash
     summary: Set up a Splunk forwarder on a Unix-like host.
     desc: A Bash script handles the Universal Forwarder download and installation so the same setup can be repeated on another host.
+    architecture: A Bash script downloads the Universal Forwarder and installs it on a Unix-like host.
+    features: [Scripted package download, Repeatable forwarder installation]
+    use_case: Use the same setup steps on multiple Unix-like hosts when preparing a lab to test log collection.
+    workflow:
+      - Run the Bash installer on the target Unix-like host.
+      - Let the script download and install the Universal Forwarder.
+      - Check that the forwarder can read the intended logs and reach the Splunk destination.
+    considerations: Before repeating the setup across hosts, confirm package compatibility and the permissions needed to install the forwarder and read its log inputs.
     technologies: [Bash, Splunk]
     access: Public
+    deliverable: A Splunk Universal Forwarder installed on the target Unix-like host.
 
   - title: ARIN Whois
     url: https://github.com/objectbased/whois
     tag: python
     summary: Look up who manages an IP network.
     desc: The Python tool queries ARIN’s Whois REST service for records such as CIDR blocks, ASNs, and associated organizations.
+    architecture: A Python client queries the ARIN Whois REST API for network registration records.
+    features: [CIDR lookup, ASN lookup, Organization records]
+    use_case: When an unfamiliar IP shows up in a log, look up its registered network and organization to add context to the investigation.
+    workflow:
+      - Start with an IP address from the event you are investigating.
+      - Query ARIN Whois through the Python tool.
+      - Review the network range, associated organization, and any relevant ASN alongside the event.
+    considerations: Registration data can identify the organization associated with a network block. Shared hosting and cloud infrastructure can make attribution to an individual operator uncertain.
     technologies: [Python, ARIN REST API]
     access: Public
+    deliverable: ARIN registration context such as a network range, ASN, or associated organization.
 
   - title: Jekyll Website
     url: https://github.com/objectbased/personal_jekyll_website
     tag: github
     summary: Browse a lightweight engineering portfolio.
     desc: Jekyll builds the cards from a shared project list, and JavaScript filters them by technology directly in the browser.
+    architecture: GitHub Actions builds the Jekyll site from templates and YAML data and deploys the static output to GitHub Pages.
+    features: [Technology filters and project counts, Expandable project cards, GitHub star counts]
+    use_case: Add or update a project in one YAML file and let the build render the card and its expanded details. The technology counts update from the project list.
+    workflow:
+      - Define the project copy, technologies, and visibility in the shared YAML file.
+      - Build the portfolio with Jekyll and publish the static output through GitHub Actions.
+      - Filter by technology in the browser and expand a card to read the project details.
+    considerations: Project content ships with the generated page. Repository star counts are fetched separately, so readers can still browse and filter if GitHub's API is unavailable.
     technologies: [Jekyll, GitHub Pages, JavaScript]
     access: Public
+    deliverable: A deployable static portfolio generated from a shared project inventory.
 
   - title: Ansible Collection
     url: https://github.com/objectbased/ansible
     tag: ansible
     summary: Make routine system administration repeatable.
     desc: Reusable Ansible roles and playbooks cover software configuration and common administration tasks.
+    architecture: Ansible playbooks organize reusable roles defined in YAML.
+    features: [Reusable roles, Software configuration, Routine system administration]
+    use_case: Apply the same software configuration across hosts, or reuse a role when assembling a playbook for a new environment.
+    workflow:
+      - Select the roles that cover the configuration task.
+      - Assemble them in a playbook for the intended hosts.
+      - Validate the resulting configuration on a test host before a wider rollout.
+    considerations: The portfolio describes the role and playbook structure at a high level because the collection is private.
     technologies: [Ansible, YAML]
     access: Private
+    deliverable: Reusable Ansible roles and playbooks for routine host configuration.
     
   - title: urlscan.io CLI Tool
     url: https://github.com/objectbased/urlscan-py
     tag: python
     summary: Look up URLs during security investigations.
     desc: A Python command line client for urlscan.io brings research on suspicious links and domains into a terminal workflow.
+    architecture: A Python command-line client provides a terminal interface to urlscan.io.
+    features: [URL research, Domain investigation, Command-line workflow]
+    use_case: During phishing triage, research a suspicious URL from the terminal before deciding whether it needs deeper investigation.
+    workflow:
+      - Start with a URL or domain from the investigation.
+      - Use the Python CLI to look up context through urlscan.io.
+      - Compare the findings with the original alert before deciding what to investigate next.
+    considerations: Results depend on what urlscan.io has observed. Treat them as one input alongside the message, browser, or network evidence you already have.
     technologies: [Python, urlscan.io, CLI]
     access: Public
+    deliverable: urlscan.io lookup results available from the terminal.
 
 technology_icons:
   bash:

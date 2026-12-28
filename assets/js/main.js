@@ -1,5 +1,5 @@
 const projectCards = Array.from(document.querySelectorAll(".project-list > .card"));
-const projectFilters = document.querySelectorAll(".button-filter");
+const projectFilters = document.querySelectorAll(".project-toolbar .button-filter");
 
 async function typeTerminalWords(output) {
   const text = output.querySelector(".terminal-word");
@@ -53,9 +53,99 @@ projectFilters.forEach((button) => {
   button.addEventListener("click", () => filterSelection(tag, visibleCount));
 });
 
+const projectBack = document.querySelector(".project-back");
+if (projectBack) {
+  const projectList = document.querySelector(".project-list");
+  const projectToolbar = document.querySelector(".project-toolbar");
+  let activeCard;
+  let gridScroll;
+  let changingView = false;
+
+  function transitionProject(card, update) {
+    if (changingView) return;
+    changingView = true;
+    const start = card.getBoundingClientRect();
+    const previous = card.cloneNode(true);
+    card.classList.add("project-transition");
+    update();
+    const end = card.getBoundingClientRect();
+    const next = card.cloneNode(true);
+    next.classList.remove("project-transition");
+
+    const shell = document.createElement("div");
+    shell.className = "card project-motion";
+    shell.inert = true;
+    shell.setAttribute("aria-hidden", "true");
+    previous.style.width = `${start.width}px`;
+    previous.style.height = `${start.height}px`;
+    next.style.width = `${end.width}px`;
+    next.style.height = `${end.height}px`;
+    shell.append(previous, next);
+    document.body.append(shell);
+
+    const bounds = ({ left, top, width, height }) => ({
+      left: `${left}px`, top: `${top}px`, width: `${width}px`, height: `${height}px`
+    });
+    const duration = 500;
+    const animation = shell.animate([bounds(start), bounds(end)], {
+      duration, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "both"
+    });
+    previous.animate([{ opacity: 1 }, { opacity: 0, offset: 0.4 }, { opacity: 0 }], {
+      duration, fill: "both"
+    });
+    next.animate([{ opacity: 0 }, { opacity: 0, offset: 0.35 }, { opacity: 1 }], {
+      duration, fill: "both"
+    });
+    animation.finished.then(cleanup, cleanup);
+
+    function cleanup() {
+      shell.remove();
+      card.classList.remove("project-transition");
+      changingView = false;
+    }
+  }
+
+  function showGrid() {
+    if (!activeCard) return;
+
+    const opener = activeCard.querySelector(".project-open");
+    transitionProject(activeCard, () => {
+      activeCard.classList.remove("is-expanded");
+      activeCard = undefined;
+      projectList.classList.remove("has-expanded-card");
+      projectToolbar.hidden = false;
+      projectBack.hidden = true;
+      opener.hidden = false;
+      opener.focus({ preventScroll: true });
+      window.scrollTo(0, gridScroll);
+    });
+  }
+
+  projectCards.forEach((card) => {
+    const opener = card.querySelector(".project-open");
+    opener.hidden = false;
+    opener.addEventListener("click", () => transitionProject(card, () => {
+      gridScroll = window.scrollY;
+      activeCard = card;
+      card.classList.add("is-expanded");
+      projectList.classList.add("has-expanded-card");
+      projectToolbar.hidden = true;
+      opener.hidden = true;
+      projectBack.hidden = false;
+      projectBack.focus({ preventScroll: true });
+      projectBack.scrollIntoView({ block: "nearest" });
+    }));
+  });
+
+  projectBack.addEventListener("click", showGrid);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !event.defaultPrevented) showGrid();
+  });
+}
+
 const starsByOwner = new Map();
 document.querySelectorAll(".card-stars").forEach((badge) => {
-  const repoUrl = new URL(badge.closest("a").href);
+  const repoUrl = new URL(badge.closest(".card").querySelector(".card-source").href);
   if (repoUrl.hostname !== "github.com") return;
 
   const repo = repoUrl.pathname.match(/^\/([\w-]+)\/([\w.-]+)\/?$/);

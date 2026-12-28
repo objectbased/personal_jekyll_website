@@ -188,6 +188,173 @@ ul.horizontal-list.project-list {
   margin-right: 0;
 }
 
+.project-list > .card {
+  position: relative;
+}
+
+.project-open {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.project-open:focus-visible {
+  outline: 2px solid var(--links);
+  outline-offset: 2px;
+}
+
+.project-list .card-source {
+  position: relative;
+  z-index: 1;
+  justify-self: start;
+}
+
+.project-toolbar[hidden],
+.project-back[hidden],
+.project-list.has-expanded-card > .card:not(.is-expanded) {
+  display: none;
+}
+
+.project-back:not([hidden]) {
+  margin-bottom: 0.75rem;
+}
+
+ul.horizontal-list.project-list.has-expanded-card {
+  margin-block: 0 0.75rem;
+}
+
+.project-list > .card.is-expanded {
+  grid-column: 1 / -1;
+  margin-block: 0;
+}
+
+.project-list > .project-transition {
+  opacity: 0;
+}
+
+.project-motion.card {
+  position: fixed;
+  z-index: 10;
+  overflow: hidden;
+  padding: 0;
+  pointer-events: none;
+}
+
+.project-motion > .card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  background: transparent;
+  border-color: transparent;
+}
+
+.project-list > .card.is-expanded,
+.project-motion > .card.is-expanded {
+  padding: 0.875rem clamp(0.875rem, 2vw, 1.25rem);
+}
+
+.is-expanded .card-heading .header {
+  font-size: clamp(1.25rem, 4vw, 2rem);
+}
+
+.project-summary-title,
+.project-details,
+.project-deliverable {
+  display: none;
+}
+
+.is-expanded .project-deliverable {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.75rem;
+  border-inline-start: 2px solid var(--links);
+  border-radius: 0.375rem;
+  background: rgba(145, 167, 255, 0.08);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.project-deliverable dt {
+  color: var(--links);
+  font-family: "Roboto Mono", "Courier New", monospace;
+}
+
+.project-deliverable dd {
+  margin: 0;
+  font-weight: 400;
+}
+
+.is-expanded .project-summary-title {
+  display: block;
+  margin: 0 0 0.35rem;
+}
+
+.project-section-title {
+  color: var(--links);
+  font-family: "Roboto Mono", "Courier New", monospace;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.is-expanded .card-content .body {
+  padding-inline: 0;
+}
+
+.is-expanded .project-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.is-expanded .project-workflow {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+
+.project-workflow .project-detail {
+  background: transparent;
+}
+
+.project-detail {
+  padding: 0.75rem;
+  border: 1px solid rgba(145, 167, 255, 0.17);
+  border-radius: 0.5rem;
+  background: rgba(145, 167, 255, 0.05);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.project-detail .project-section-title {
+  margin: 0 0 0.35rem;
+}
+
+.project-detail p,
+.project-detail ul,
+.project-detail ol {
+  margin: 0;
+}
+
+.project-detail ul,
+.project-detail ol {
+  padding-inline-start: 1.15rem;
+}
+
+.project-detail ul > li,
+.project-detail ol > li {
+  display: list-item;
+  margin: 0;
+}
+
 .card {
   box-sizing: border-box;
   padding: 1em;
@@ -760,7 +927,7 @@ ul.horizontal-list.project-list {
   display: none;
 }
 
-.card-public:hover {
+.project-list > .card:not(.is-expanded, .project-transition):has(.project-open:not([hidden])):hover {
   transform: translateY(-4px) !important;
   border-color: var(--links);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
@@ -773,7 +940,7 @@ ul.horizontal-list.project-list {
   text-align: left;
 }
 
-.cardlinks:focus-visible {
+.card-source:focus-visible {
   outline: 2px solid var(--links);
   outline-offset: 4px;
   border-radius: 0.25rem;
@@ -833,7 +1000,7 @@ ul.horizontal-list.project-list {
   line-height: 1.4;
 }
 
-.cardlinks:hover .card-source {
+.card-source:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }

@@ -1,11 +1,12 @@
+<button type="button" class="button-filter project-back" hidden>← Back to projects</button>
 <ul class="horizontal-list project-list">
   {% for item in include.collection %}
     {% assign has_source = false %}
     {% if item.access == 'Public' and item.url and item.url != empty %}
       {% assign has_source = true %}
     {% endif %}
-    <li class="card {{ item.tag }}{% if has_source %} card-public{% endif %}">
-      {% capture card_content %}
+    <li class="card {{ item.tag }}">
+      <div class="card-content">
         <span class="card-heading">
           {% if has_source %}
             <span class="card-stars" role="img" hidden>
@@ -19,7 +20,56 @@
         {% if item.summary %}
           <p class="card-summary">{{ item.summary | escape }}</p>
         {% endif %}
+        <h2 class="project-section-title project-summary-title">Summary</h2>
         <p class="body">{{ item.desc | escape }}</p>
+        <div class="project-details">
+          <section class="project-detail">
+            <h2 class="project-section-title">Architecture</h2>
+            <p>{{ item.architecture | default: "Architecture details are not published." | escape }}</p>
+          </section>
+          <section class="project-detail">
+            <h2 class="project-section-title">Features</h2>
+            {% if item.features %}
+              <ul>
+                {% for feature in item.features %}
+                  <li>{{ feature | escape }}</li>
+                {% endfor %}
+              </ul>
+            {% else %}
+              <p>Feature details are not published.</p>
+            {% endif %}
+          </section>
+          {% if item.use_case %}
+            <section class="project-detail">
+              <h2 class="project-section-title">When to use it</h2>
+              <p>{{ item.use_case | escape }}</p>
+            </section>
+          {% endif %}
+        </div>
+        {% if item.workflow %}
+          <div class="project-details project-workflow">
+            <section class="project-detail">
+              <h2 class="project-section-title">How it works</h2>
+              <ol>
+                {% for step in item.workflow %}
+                  <li>{{ step | escape }}</li>
+                {% endfor %}
+              </ol>
+            </section>
+            {% if item.considerations %}
+              <section class="project-detail">
+                <h2 class="project-section-title">What to know</h2>
+                <p>{{ item.considerations | escape }}</p>
+              </section>
+            {% endif %}
+          </div>
+        {% endif %}
+        {% if item.deliverable %}
+          <dl class="project-deliverable">
+            <dt>What you get</dt>
+            <dd>{{ item.deliverable | escape }}</dd>
+          </dl>
+        {% endif %}
         {% if item.technologies or has_source %}
           <span class="card-footer">
             {% if item.technologies %}
@@ -30,16 +80,12 @@
             </span>
             {% endif %}
             {% if has_source %}
-              <span class="card-source">View source <span aria-hidden="true">↗</span></span>
+              <a class="card-source" href="{{ item.url | escape }}" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
             {% endif %}
           </span>
         {% endif %}
-      {% endcapture %}
-      {% if has_source %}
-        <a class="card-content cardlinks" href="{{ item.url | escape }}" target="_blank" rel="noopener noreferrer">{{ card_content }}</a>
-      {% else %}
-        <div class="card-content">{{ card_content }}</div>
-      {% endif %}
+      </div>
+      <button type="button" class="project-open" aria-label="Open {{ item.title | escape }}" hidden></button>
     </li>
   {% endfor %}
 </ul>
