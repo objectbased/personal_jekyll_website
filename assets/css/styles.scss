@@ -1,3 +1,9 @@
 ---
 ---
 @import "main";
+
+{% for technology in site.data.home.technology_icons %}
+.technology-icon--{{ technology[0] }} {
+  background-image: url({{ technology[1].image | jsonify }});
+}
+{% endfor %}

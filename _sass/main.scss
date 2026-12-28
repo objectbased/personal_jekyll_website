@@ -236,6 +236,7 @@ ul.horizontal-list.project-list {
   color: var(--text-secondary);
   font-family: "Roboto Mono", "Courier New", monospace;
   font-size: 0.8125rem;
+  font-weight: 400;
   line-height: 1.5;
   text-align: center;
 }
@@ -248,8 +249,10 @@ ul.horizontal-list.project-list {
   width: fit-content;
   margin: 0 auto;
   padding-block: 0.4em;
+  color: var(--headings);
   font-family: "Roboto Mono", "Courier New", monospace;
   font-size: clamp(1.125rem, 3vw, 1.5rem);
+  font-weight: 700;
   line-height: 1.3;
 }
 
@@ -695,9 +698,13 @@ ul.horizontal-list.project-list {
   transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
-.button-filter img {
+.technology-icon {
   flex-shrink: 0;
-  object-fit: contain;
+  width: 22px;
+  height: 22px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
 }
 
 @media screen and (max-width: 400px) {
@@ -706,7 +713,7 @@ ul.horizontal-list.project-list {
     padding-inline: 0.375rem;
   }
 
-  .button-filter img {
+  .technology-icon {
     width: 20px;
     height: 20px;
   }

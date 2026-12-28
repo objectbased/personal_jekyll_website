@@ -5,7 +5,7 @@
     {% assign icon = technology[1] %}
     {% if icon.label %}
       <button type="button" data-filter="{{ tag }}" class="button-filter" aria-pressed="false">
-        <img{% if icon.light %} class="technology-icon-light"{% endif %} src="{{ icon.image }}" width="22" height="22" alt="">
+        <span class="technology-icon technology-icon--{{ tag }}{% if icon.light %} technology-icon-light{% endif %}" aria-hidden="true"></span>
         {{ icon.label }}
       </button>
     {% endif %}
